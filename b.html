@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alta Sociedade</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        /* --- CENA 1 --- */
+        #cena1 {
+            background-color: #87CEEB; /* Azul Céu */
+            height: 100%;
+            width: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .grama {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 30%;
+            background-color: #228B22; /* Verde Grama */
+            z-index: 1;
+        }
+
+        .cavalo-container {
+            position: absolute;
+            bottom: 25%; /* Logo acima da grama */
+            left: -150px;
+            z-index: 2;
+            animation: correr 6s linear infinite;
+        }
+
+        .cavalo {
+            font-size: 100px; /* Tamanho do cavalo */
+        }
+
+        @keyframes correr {
+            from { left: -150px; }
+            to { left: 100%; }
+        }
+
+        button {
+            z-index: 10;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            background-color: #f8f9fa;
+            border: 2px solid #4a3b2a;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, background-color 0.2s;
+            color: #4a3b2a;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #e2e6ea;
+        }
+
+        /* --- CENA 2 --- */
+        #cena2 {
+            display: none; /* Escondido inicialmente */
+            height: 100%;
+            width: 100%;
+            background-color: #F5F5DC; /* Bege */
+            color: #4a3b2a; /* Marrom escuro elegante */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            animation: fadeIn 2s;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            max-width: 800px;
+        }
+
+        .assinatura {
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cena1">
+        <div class="grama"></div>
+        
+        <div class="cavalo-container">
+            <div class="cavalo">🐎</div>
+        </div>
+
+        <button onclick="mostrarCarta()">Para Alta Sociedade</button>
+    </div>
+
+    <div id="cena2">
+        <h1>
+            "Eu amo você! Desde o momento em que te vi tentando pular o muro. Eu te amei muito. Mal respiro quando não está perto. Eu te amo. Meu coração clama por você."
+        </h1>
+        <div class="assinatura">
+            — Rainha Charlotte: Uma História Bridgerton
+        </div>
+    </div>
+
+    <script>
+        function mostrarCarta() {
+            document.getElementById('cena1').style.display = 'none';
+            document.getElementById('cena2').style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
